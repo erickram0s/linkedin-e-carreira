@@ -79,7 +79,7 @@ h2{font-size:clamp(28px,3.4vw,42px);max-width:20ch}
 .me .role{color:var(--cyan);font-weight:800;font-size:15px;margin-top:6px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
 .facts div{padding:14px 8px;border-radius:14px;background:rgba(5,13,31,.45);border:1px solid var(--line);font-size:13px;color:var(--slate);line-height:1.3}
-.facts b{display:block;font-family:var(--display);font-size:20px;color:var(--ice);margin-bottom:4px;white-space:nowrap}
+.facts b{display:block;font-family:var(--display);font-size:clamp(17px,1.5vw,20px);color:var(--ice);margin-bottom:4px;white-space:nowrap}
 
 .sec{padding:100px 0}
 .sec-tight{padding:70px 0}
@@ -107,6 +107,13 @@ h2{font-size:clamp(28px,3.4vw,42px);max-width:20ch}
 .plan .pick:hover{background:var(--cyan);color:#04202a}
 .plan.best .pick{background:var(--cyan);color:#04202a}
 .note{color:var(--slate);font-size:14.5px;margin-top:22px}
+.plan .dur{margin-bottom:4px}
+.plus{margin:-6px 0 24px;padding:14px 16px;border-radius:14px;border:1px solid rgba(56,225,210,.45);background:rgba(56,225,210,.10);color:#cfe0ff;font-size:14.5px;line-height:1.45}
+.plus b{display:block;color:var(--cyan);font-size:15.5px;margin-bottom:2px}
+.practice{display:flex;gap:22px;align-items:flex-start;margin-top:18px;padding:28px 30px;border-radius:22px;background:linear-gradient(120deg,rgba(46,123,255,.22),rgba(56,225,210,.10));border:1px solid rgba(56,225,210,.4);box-shadow:0 0 60px rgba(46,123,255,.15)}
+.practice svg{flex:0 0 44px;width:44px;height:44px;padding:10px;border-radius:12px;color:#04202a;background:var(--cyan);box-shadow:0 0 22px rgba(56,225,210,.45)}
+.practice h3{font-size:20px;margin-bottom:6px}
+.practice p{margin:0;color:#c9d8f2;max-width:70ch}
 
 /* form */
 .formwrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
@@ -187,6 +194,10 @@ footer a:hover{color:var(--cyan)}
   .plans{gap:26px}
   .formwrap{grid-template-columns:1fr;gap:30px}
   .card{padding:24px 18px}
+  .me{padding:28px 16px 22px}
+  .facts{gap:6px}
+  .facts div{padding:12px 4px;font-size:12.5px}
+  .facts b{font-size:clamp(14px,4.4vw,18px)}
   .choices{grid-template-columns:1fr}
   .top nav a.link{display:none}
   .ebook{flex-wrap:wrap}
@@ -215,14 +226,14 @@ footer a:hover{color:var(--cyan)}
   <section class="hero">
     <div>
       <h1>Mentoria pra destravar a sua carreira.</h1>
-      <p class="lede">Mentoria individual comigo sobre carreira em dados e I.A, LinkedIn, entrevistas e marca pessoal. Você preenche o formulário, eu te chamo no WhatsApp e a gente vê juntos o melhor formato pra você.</p>
+      <p class="lede">Mentoria individual comigo sobre carreira em dados e I.A, LinkedIn, entrevistas e marca pessoal, com cases feitos pro seu perfil e tudo na prática. Você preenche o formulário, eu te chamo no WhatsApp e a gente vê juntos o melhor formato pra você.</p>
       <div class="buy">
         <a class="btn" href="#form">Preencher o formulário
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <small>Leva uns 2 minutos</small>
       </div>
       <ul class="topics" aria-label="Temas da mentoria">
-        <li>Entrar na área de dados</li><li>LinkedIn e currículo</li><li>Entrevistas e negociação</li><li>Portfólio</li><li>Marca pessoal e conteúdo</li>
+        <li>Entrar na área de dados</li><li>Cases personalizados</li><li>LinkedIn e currículo</li><li>Entrevistas e negociação</li><li>Portfólio</li><li>Marca pessoal e conteúdo</li>
       </ul>
     </div>
     <aside class="me glow-border" aria-label="Sobre o Erick">
@@ -230,9 +241,9 @@ footer a:hover{color:var(--cyan)}
       <h3>Erick Ramos</h3>
       <div class="role">Analista de Dados e I.A e mentor de carreira</div>
       <div class="facts">
-        <div><b>+20</b>mentorados</div>
+        <div><b>+50</b>mentorados</div>
+        <div><b>Sênior</b>aos 22 anos</div>
         <div><b>4 anos</b>em dados e I.A</div>
-        <div><b>~80</b>entrevistas feitas</div>
       </div>
     </aside>
   </section>
@@ -243,28 +254,30 @@ footer a:hover{color:var(--cyan)}
     <h2>Como funciona</h2>
     <ol class="steps">
       <li><div class="n">1</div><h3>Você preenche</h3><p>Me conta em que momento você está e o que quer conquistar. São só algumas perguntas.</p></li>
-      <li><div class="n">2</div><h3>Eu te chamo</h3><p>Leio o que você escreveu e te chamo no WhatsApp pra gente conversar sem compromisso.</p></li>
+      <li><div class="n">2</div><h3>Eu te chamo</h3><p>Leio o que você escreveu e te chamo no WhatsApp. Por lá eu te explico melhor como funciona cada formato, sem compromisso.</p></li>
       <li><div class="n">3</div><h3>A gente começa</h3><p>Escolhemos juntos o formato que faz sentido pra você e marcamos os encontros pelo Google Meet.</p></li>
     </ol>
+    <div class="practice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <div><h3>Totalmente na prática</h3><p>Nas mentorias a gente trabalha com cases personalizados, feitos em cima do seu perfil, pra melhorar o seu LinkedIn e o seu currículo de verdade. Você sai de cada encontro com o material melhor do que entrou.</p></div>
+    </div>
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap">
     <h2>Formatos</h2>
-    <p class="lede">Não precisa decidir agora. Marca o que te interessa no formulário e a gente conversa.</p>
+    <p class="lede">Não precisa decidir agora. Marca o que te interessa no formulário que pelo WhatsApp eu te explico melhor como funciona cada um e os valores.</p>
     <div class="plans">
       <article class="plan">
         <h3>Sessão avulsa</h3>
         <div class="dur">1 hora</div>
-        <div class="val"><sup>R$</sup>99</div>
         <p>Uma conversa pra resolver uma questão específica: revisar seu LinkedIn ou currículo, simular uma entrevista ou tirar as dúvidas da área.</p>
         <a class="pick" href="#form" data-plan="avulsa">Quero esse formato</a>
       </article>
       <article class="plan">
         <h3>Banco de horas</h3>
         <div class="dur">4 horas por mês</div>
-        <div class="val"><sup>R$</sup>199<span>/mês</span></div>
         <p>Quatro horas no mês pra você usar quando quiser, do jeito que precisar. É só me pedir com antecedência que a gente marca.</p>
         <a class="pick" href="#form" data-plan="mensal">Quero esse formato</a>
       </article>
@@ -272,8 +285,8 @@ footer a:hover{color:var(--cyan)}
         <span class="pill">Mais completa</span>
         <h3>Mentoria personalizada</h3>
         <div class="dur">Acompanhamento mensal</div>
-        <div class="val"><sup>R$</sup>300<span>/mês</span></div>
         <p>Um plano montado em cima do seu objetivo, com acompanhamento mais próximo durante o mês. Na conversa a gente define juntos como vai ser.</p>
+        <div class="plus"><b>+ Imersão de inglês</b>Você também entra no meu grupo de imersão em inglês.</div>
         <a class="pick" href="#form" data-plan="personalizada">Quero esse formato</a>
       </article>
     </div>
@@ -288,6 +301,7 @@ footer a:hover{color:var(--cyan)}
       <p>Preenche aqui que eu leio pessoalmente e te chamo no WhatsApp.</p>
       <ul>
         <li>Sem compromisso: a conversa é pra entender o seu momento</li>
+        <li>No WhatsApp eu te explico com calma como funciona cada formato</li>
         <li>Você só paga se decidir começar</li>
         <li>Comprou o ebook? Marca no formulário</li>
       </ul>
@@ -325,9 +339,9 @@ footer a:hover{color:var(--cyan)}
         <div class="field">
           <div class="lbl" id="lbl-plano">Qual formato te interessa? <span class="opt">(opcional)</span></div>
           <div class="choices" role="radiogroup" aria-labelledby="lbl-plano">
-            <label class="choice"><input type="radio" name="formato" value="Sessão avulsa (1h, R$99)" data-plan="avulsa"><span>Sessão avulsa<small>1 hora, R$99</small></span></label>
-            <label class="choice"><input type="radio" name="formato" value="Banco de horas (4h/mês, R$199)" data-plan="mensal"><span>Banco de horas<small>4 horas por mês, R$199</small></span></label>
-            <label class="choice"><input type="radio" name="formato" value="Mentoria personalizada (R$300/mês)" data-plan="personalizada"><span>Personalizada<small>Mensal, R$300</small></span></label>
+            <label class="choice"><input type="radio" name="formato" value="Sessão avulsa (1h)" data-plan="avulsa"><span>Sessão avulsa<small>1 hora</small></span></label>
+            <label class="choice"><input type="radio" name="formato" value="Banco de horas (4h/mês)" data-plan="mensal"><span>Banco de horas<small>4 horas por mês</small></span></label>
+            <label class="choice"><input type="radio" name="formato" value="Mentoria personalizada (mensal + imersão de inglês)" data-plan="personalizada"><span>Personalizada<small>Mensal + imersão de inglês</small></span></label>
             <label class="choice"><input type="radio" name="formato" value="Ainda não sei"><span>Ainda não sei<small>A gente vê na conversa</small></span></label>
           </div>
         </div>
@@ -352,6 +366,7 @@ footer a:hover{color:var(--cyan)}
 <section class="sec-tight">
   <div class="wrap faq">
     <h2 style="margin-bottom:30px">Perguntas frequentes</h2>
+    <details><summary>Quanto custa?</summary><p>Depende do formato. Pelo WhatsApp eu consigo te explicar melhor como funciona cada um e te passo os valores, sem compromisso.</p></details>
     <details><summary>Preciso já ter escolhido o formato?</summary><p>Não. Na conversa a gente entende o seu momento e escolhe juntos o que faz mais sentido.</p></details>
     <details><summary>Serve pra quem não é da área de dados?</summary><p>Serve. Além de carreira em dados, eu ajudo com LinkedIn, entrevistas e com marca pessoal pra quem quer criar conteúdo e autoridade na própria área.</p></details>
     <details><summary>Como funciona o banco de horas?</summary><p>Você tem 4 horas no mês pra usar quando quiser. É só me pedir sempre com antecedência que a gente marca o encontro.</p></details>
@@ -452,7 +467,7 @@ footer a:hover{color:var(--cyan)}
   });
 
   /* gentle reveal */
-  var els=[].slice.call(document.querySelectorAll('.sec h2,.sec-tight h2,.sec .lede,.steps li,.plan,.aside,.card,details,.ebook'));
+  var els=[].slice.call(document.querySelectorAll('.sec h2,.sec-tight h2,.sec .lede,.steps li,.practice,.plan,.aside,.card,details,.ebook'));
   if(!reduce && 'IntersectionObserver' in window){
     els.forEach(function(el){ el.classList.add('rv'); var sib=[].filter.call(el.parentNode.children,function(c){ return c.tagName===el.tagName; }); if(sib.length>2) el.style.setProperty('--d',(Math.min(sib.indexOf(el),5)*.08)+'s'); });
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
