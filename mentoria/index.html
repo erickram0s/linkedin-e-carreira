@@ -205,6 +205,7 @@ footer a:hover{color:var(--cyan)}
   .choices{grid-template-columns:1fr}
   .top nav a.link{display:none}
   .ebook{flex-wrap:wrap}
+  .practice{flex-direction:column;gap:14px;padding:24px 20px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -456,20 +457,26 @@ footer a:hover{color:var(--cyan)}
     };
     var msg='Oi Erick! Preenchi o formulário da mentoria.\n\nNome: '+data.nome+'\nWhatsApp: '+data.whatsapp+'\nMomento: '+data.momento+'\nObjetivo: '+data.objetivo+'\nFormato: '+data.formato+'\nJá comprei o ebook: '+data.ebook;
     var zapOn=/^\d{12,13}$/.test(CFG.whatsapp), mailOn=/@/.test(CFG.email);
-    var win=null;
-    if(zapOn) win=window.open('','_blank');
-    function finish(){
-      if(zapOn){ var url='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(msg); if(win) win.location=url; else location.href=url;
-        document.getElementById('done-msg').textContent='Abri o WhatsApp com a sua mensagem pronta. É só enviar que eu te respondo pra gente conversar.'; }
-      card.classList.add('sent'); card.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    var mailData={Nome:data.nome,WhatsApp:data.whatsapp,Momento:data.momento,Objetivo:data.objetivo,Formato:data.formato,'Comprou o ebook':data.ebook,
+      _subject:'Mentoria: novo formulário de '+data.nome,_template:'table',_captcha:'false'};
+    function sendMail(){
+      /* simple request (no preflight) + keepalive: the e-mail goes out in the background and never blocks the visitor */
+      return fetch('https://formsubmit.co/ajax/'+encodeURIComponent(CFG.email),{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams(mailData)});
     }
-    if(mailOn){
+    function showDone(){ card.classList.add('sent'); card.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); }
+    if(zapOn){
+      if(mailOn){ try{ sendMail().catch(function(){}); }catch(err){} }
+      var url='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(msg);
+      var w=window.open(url,'_blank');
+      document.getElementById('done-msg').textContent='Abri o WhatsApp com a sua mensagem pronta. É só enviar que eu te respondo pra gente conversar.';
+      showDone();
+      if(!w){ setTimeout(function(){ location.href=url; },600); }
+    } else if(mailOn){
       btn.disabled=true;
-      fetch('https://formsubmit.co/ajax/'+encodeURIComponent(CFG.email),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({Nome:data.nome,WhatsApp:data.whatsapp,Momento:data.momento,Objetivo:data.objetivo,Formato:data.formato,'Comprou o ebook':data.ebook,_subject:'Mentoria: novo formulário de '+data.nome,_template:'table',_captcha:'false'})})
-      .then(function(r){ if(!r.ok) throw 0; finish(); })
-      .catch(function(){ if(zapOn){ finish(); } else { btn.disabled=false; fail.style.display='block'; } });
-    } else { finish(); }
+      var done=false, t=setTimeout(function(){ if(!done){ done=true; showDone(); } },8000);
+      sendMail().then(function(){ if(!done){ done=true; clearTimeout(t); showDone(); } })
+        .catch(function(){ if(!done){ done=true; clearTimeout(t); btn.disabled=false; fail.style.display='block'; } });
+    } else { showDone(); }
   });
 
   /* gentle reveal */
