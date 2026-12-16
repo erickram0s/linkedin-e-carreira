@@ -318,8 +318,9 @@ footer a:hover{color:var(--cyan)}
   .who .no{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}
   .profile{grid-template-columns:1fr;gap:26px;padding:30px 22px}
   .ring{width:150px;height:150px}
-  .facts{grid-template-columns:1fr 1fr 1fr;gap:10px}
-  .facts div{padding:14px 12px}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .facts div{padding:14px 10px;font-size:13px}
+  .facts b{font-size:clamp(15px,4.6vw,19px);white-space:nowrap}
   .top{padding:14px 20px}
   .offer{padding:40px 22px}
   .buy .btn{width:100%}
@@ -498,9 +499,9 @@ footer a:hover{color:var(--cyan)}
         <p>Hoje são os recrutadores que me procuram no LinkedIn. Este livro é o método que eu uso no meu perfil e aplico com os meus mentorados.</p>
         <ul class="chips"><li>Power BI</li><li>SQL</li><li>Python</li><li>Microsoft Fabric</li><li>Power Automate</li><li>Copilot Studio</li></ul>
         <div class="facts">
+          <div><b>Sênior</b>aos 22 anos</div>
+          <div><b data-to="50" data-prefix="+">+50</b>mentorados</div>
           <div><b data-to="4" data-suffix=" anos">4 anos</b>em dados e I.A</div>
-          <div><b data-to="80" data-prefix="~">~80</b>entrevistas feitas</div>
-          <div><b data-to="20" data-prefix="+">+20</b>mentorados</div>
         </div>
       </div>
     </div>
